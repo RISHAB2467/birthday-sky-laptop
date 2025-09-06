@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Sky for Sir</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Landing Dialogue -->
+  <div id="landing-dialogue">
+    <div class="dialogue-box">
+      <p>Tanmoy Sir, look up! Tap the twinkling stars.</p>
+      <button id="dialogue-ok">OK</button>
+    </div>
+  </div>
+
+  <!-- Rooftop Scene -->
+  <div id="scene">
+    <!-- Rooftop Background Image -->
+    <img id="bg" src="images/background.webp" alt="Rooftop background">
+    <div id="characters">
+      <img id="sir-student" src="images/sir-student.png" alt="Student and Teacher on Rooftop">
+      <div id="student-bubble" class="speech-bubble">Sir, look up! Tap the twinkling stars.</div>
+    </div>
+    <div id="moon"></div>
+    <div id="stars"></div>
+    <svg id="constellation" width="100%" height="100%" style="position:absolute;top:0;left:0;pointer-events:none;z-index:2;"></svg>
+  </div>
+
+  <!-- Modal for video/message -->
+  <div id="modal" class="hidden">
+    <div class="modal-content">
+      <span id="close" style="font-size:3rem;width:2.7em;height:2.7em;line-height:2.7em;text-align:center;border-radius:50%;background:#fff2;right:16px;top:16px;position:absolute;z-index:120;cursor:pointer;">&times;</span>
+      <video id="star-video" controls style="width:100%;display:none;"></video>
+      <div id="star-message"></div>
+    </div>
+  </div>
+
+  <!-- Finale overlay -->
+  <div id="finale" class="hidden">
+    <div id="finale-golden-message">
+      Happy Birthday Tanmoy Sir.<br>
+      We all love you.
+    </div>
+  </div>
+  
+  <!-- Sounds -->
+  <audio id="star-sound" src="audio/star-chime.mp3"></audio>
+  <audio id="bg-music" src="audio/bg-music.mp3" loop></audio>
+
+  <script>
+    // Pause bg music/audio when star video is played
+    const bgMusic = document.getElementById('bg-music');
+    const starVideo = document.getElementById('star-video');
+    const modal = document.getElementById('modal');
+    const closeBtn = document.getElementById('close');
+
+    // When the star video starts playing, pause bg music
+    starVideo.addEventListener('play', () => {
+      if (!bgMusic.paused) {
+        bgMusic.pause();
+      }
+    });
+
+    // When modal is closed, resume bg music
+    closeBtn.addEventListener('click', () => {
+      modal.classList.add('hidden');
+      if (bgMusic.paused) {
+        bgMusic.play();
+      }
+    });
+
+    // Optionally, resume bg music if star video is paused or ended and modal is hidden
+    starVideo.addEventListener('pause', () => {
+      if (modal.classList.contains('hidden')) {
+        bgMusic.play();
+      }
+    });
+    starVideo.addEventListener('ended', () => {
+      if (modal.classList.contains('hidden')) {
+        bgMusic.play();
+      }
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

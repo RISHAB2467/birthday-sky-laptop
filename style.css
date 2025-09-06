@@ -1,0 +1,296 @@
+body {
+  margin: 0; padding: 0; background: #0a1930; font-family: 'Segoe UI', sans-serif; overflow: hidden;
+}
+#sky {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  background: #0a1930;
+  z-index: 1;
+}
+#bg {
+  position: absolute;
+  width: 110vw;
+  height: 100vh;
+  object-fit: cover;
+  left: 0;
+  top: 0;
+  z-index: 1;
+}
+#constellation {
+  position: absolute;
+  left: 0; top: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 2;
+}
+#stars {
+  position: absolute;
+  left: 0; top: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 3;
+}
+.star {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  transition: transform 0.2s;
+  animation: twinkle 2.5s infinite;
+  z-index: 4;
+}
+.star:active { transform: scale(1.15);}
+@keyframes twinkle {
+  0%, 100% { filter: brightness(1) drop-shadow(0 0 8px #fff8);}
+  50% { filter: brightness(1.4) drop-shadow(0 0 16px #ffee);}
+}
+
+/* Modal styles */
+#modal {
+  position: fixed;
+  left: 0; top: 0;
+  width: 100vw; height: 100vh;
+  background: transparent;
+  display: flex;
+  align-items: center;      /* Vertically center */
+  justify-content: center;  /* Horizontally center */
+  z-index: 100;
+}
+#modal.hidden { display: none; }
+.modal-content {
+  background: #fff;
+  border-radius: 17px;
+  padding: 18px 8px;
+  text-align: center;
+  max-width: 100vw;
+  max-height: 98vh;
+  width: auto;
+  height: auto;
+  box-shadow: 0 8px 28px #0005;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+#close {
+  position: absolute; 
+  right: 16px; 
+  top: 16px; 
+  cursor: pointer; 
+  font-size: 3rem;
+  width: 2.7em;
+  height: 2.7em;
+  line-height: 2.7em;
+  text-align: center;
+  border-radius: 50%;
+  background: #fff2;
+  z-index: 120;
+  transition: background 0.2s;
+}
+#close:hover {
+  background: #eee8;
+}
+#star-video {
+  width: 99vw;
+  max-width: 900px;    /* Increased maximum width */
+  max-height: 90vh;    /* Increased maximum height */
+  min-width: 320px;
+  min-height: 200px;
+  border-radius: 16px;
+  object-fit: contain;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 16px #0005;
+  background: #111;
+  display: block;
+}
+@media (max-width: 1000px) {
+  #star-video {
+    max-width: 99vw;
+    max-height: 70vh;
+    min-width: 180px;
+    min-height: 100px;
+  }
+}
+#star-message {
+  font-size: 2.9rem;         /* Larger text */
+  font-weight: 900;          /* Extra bold */
+  margin: 18px 0 0 0;
+  color: #231942;
+  padding: 18px 28px;        /* Increased padding for more width and height */
+  max-width: 90vw;           /* Allow it to stretch wider */
+  min-width: 300px;          /* Minimum width for longer messages */
+  border-radius: 16px;
+  background: #fff3;
+  box-shadow: 0 2px 10px #0002;
+  word-break: break-word;    /* Prevent overflow */
+  display: inline-block;
+}
+
+/* Landing Dialogue */
+#landing-dialogue {
+  position: fixed;
+  left: 0; top: 0; width: 100vw; height: 100vh;
+  background: transparent;
+  z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+}
+.dialogue-box {
+  background: #fff;
+  color: #231942;
+  border-radius: 22px;
+  padding: 30px 34px;
+  text-align: center;
+  font-size: 1.6rem;
+  box-shadow: 0 8px 40px #0003;
+  max-width: 320px;
+}
+#dialogue-ok {
+  margin-top: 20px;
+  padding: 10px 30px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 18px;
+  background: #EFCB68;
+  color: #231942;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 2px 8px #0002;
+}
+
+#finale {
+  position: fixed; left: 0; top: 0; width: 100vw; height: 100vh;
+  z-index: 300;
+  background: transparent;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+#finale.hidden { display: none; }
+#finale-golden {
+  width: 100vw; height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+}
+#finale-golden-message {
+  font-size: 3rem;
+  font-family: 'Segoe UI', sans-serif;
+  color: #fff;
+  text-shadow: 0 2px 16px #fff, 0 4px 36px #fff, 0 0 50px #fff;
+  font-weight: bold;
+  opacity: 0;
+  transform: translateY(40px) scale(0.95); /* Start lower and a bit smaller */
+  animation: glowingMoveUp 2s cubic-bezier(0.22,1,0.36,1) forwards;
+  filter: drop-shadow(0 0 36px #fff);
+  text-align: center;
+  line-height: 1.2;
+  letter-spacing: 1.5px;
+  transition: none;
+}
+
+@keyframes glowingMoveUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+    filter: drop-shadow(0 0 0px #fff);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1.04);
+    filter: drop-shadow(0 0 60px #fff);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 0 36px #fff);
+  }
+}
+#replay {
+  margin-top: -180px;
+  padding: 12px 36px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 26px;
+  background: #fff;
+  color: #231942;
+  box-shadow: 0 4px 14px #0002;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.8s;
+  z-index: 10;
+  pointer-events: auto;
+}
+#replay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* --- Sir and Student Image On Rooftop (Bottom-Aligned) --- */
+#characters {
+  position: absolute;
+  bottom: -130px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 5000px;
+  display: flex;
+  align-items: flex-end;
+  z-index: 5;
+  pointer-events: none;
+}
+#sir-student {
+  height: 35vh;
+  width: auto;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 4px 16px #0008);
+  max-width: 95vw;
+  min-height: 990px;
+}
+#student-bubble {
+  position: absolute;
+  left: 15px;
+  bottom: 33vh;
+  background: #fff;
+  color: #231942;
+  padding: 14px 18px;
+  font-size: 1.1rem;
+  border-radius: 22px 22px 22px 0;
+  box-shadow: 0 4px 16px #0001;
+  max-width: 200px;
+  pointer-events: none;
+  font-weight: bold;
+  animation: bubbleFadeIn 1s;
+  opacity: 1;
+  transition: opacity 0.8s;
+}
+@keyframes bubbleFadeIn {
+  from { opacity: 0; transform: translateY(20px);}
+  to   { opacity: 1; transform: none;}
+}
+#student-bubble.hide {
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+/* Responsive tweaks */
+@media (max-width: 600px) {
+  .modal-content {
+    max-width: 100vw;
+    width: 100vw;
+    padding: 8px 2px;
+  }
+  #sir-student {
+    height: 26vh;
+    min-height: 70px;
+  }
+  #student-bubble {
+    left: 0;
+    bottom: 26vh;
+    font-size: 0.95rem;
+    padding: 9px 12px;
+    max-width: 120px;
+  }
+}
